@@ -1,10 +1,10 @@
 from django.contrib import admin
-from django.urls import path
-from Tasks.views import home
-from Users.views import all_users
+from django.urls import path,include
+from task_management.views import home
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    # path('admin/', admin.site.urls),
     path('',home),
-    path('all_users/',all_users)
+    path('Tasks/',include('Tasks.urls')),
+    path('Users/',include('Users.urls'))
 ]
